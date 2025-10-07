@@ -1,35 +1,49 @@
 // Helper function: replaces content inside #out
-function render (html) {
-  document.getElementById('out').innerHTML = html
+function render(html) {
+  document.getElementById("out").innerHTML = html;
 }
 
 /* -------------------------------
    Demo 1: Click (counter)
 -------------------------------- */
-let clickCount = 0
-
+let clickCount = 0;
+document.getElementById("btnClick").addEventListener("click", () => {
+  clickCount++;
+  render(`Button clicked <strong>${clickCount}</strong> times.`);
+});
 
 /* --------------------------------------
    Demo 2: Double-click (toggle highlight)
 --------------------------------------- */
-
+const dblClickCard = document.getElementById("dblCard");
+dblClickCard.addEventListener("dblclick", () => {
+  dblClickCard.classList.toggle("activated");
+  const state = dblClickCard.classList.contains("activated") ? "ON" : "OFF";
+  render(`Double-click highlight is <strong>${state}</strong>.`);
+});
 
 /* --------------------------------
    Demo 3: Keypress (show key/code)
 --------------------------------- */
-
+const kbKey = document.getElementById("kbKey");
+const kbCode = document.getElementById("kbCode");
+document.addEventListener("keydown", (e) => {
+  kbKey.textContent = e.key === " " ? "space" : e.key;
+  kbCode.textContent = e.code;
+});
 
 /* ----------------------------------------
    Demo 4: Show Time (12-hour format + day)
 ----------------------------------------- */
 
-
 /* -------------------------
    Utility: Clear output
 -------------------------- */
-document.getElementById('btnClear').addEventListener('click', () => {
-  render('<span class="text-secondary">Output cleared.</span>')
-})
+document.getElementById("btnClear").addEventListener("click", () => {
+  clickCount = 0;
+  hoverCount = 0;
+  render('<span class="text-secondary">Output cleared.</span>');
+});
 
 /* =================================================
    🔥 Event Listeners Challenge (Pick ONE to complete)
@@ -55,3 +69,18 @@ document.getElementById('btnClear').addEventListener('click', () => {
    - On focus: add a border/shadow class to the input
    - On blur: remove those classes and make sure #out shows the right message
 ================================================== */
+
+// Option A — Hover Highlight + Counter
+let hoverCount = 0;
+const dblCard = document.getElementById("dblCard");
+dblCard.addEventListener("mouseenter", () => {
+  dblCard.classList.add("activated");
+  hoverCount++;
+  render(`Card hovered <strong>${hoverCount}</strong> times.`);
+});
+dblCard.addEventListener("mouseleave", () => {
+  dblCard.classList.remove("activated");
+  render(
+    `You left the card. It has been hovered <strong>${hoverCount}</strong> times.`
+  );
+});
