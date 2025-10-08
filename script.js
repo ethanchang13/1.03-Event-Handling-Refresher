@@ -84,3 +84,16 @@ dblCard.addEventListener("mouseleave", () => {
     `You left the card. It has been hovered <strong>${hoverCount}</strong> times.`
   );
 });
+
+// Option B — Scroll Progress Bar
+const progressBar = document.getElementById("progressBar");
+function updateProgressBar() {
+  const scrollTop = document.documentElement.scrollTop;
+  const scrollHeight =
+    document.documentElement.scrollHeight -
+    document.documentElement.clientHeight;
+  const scrolled = (scrollTop / scrollHeight) * 100;
+  progressBar.style.width = `${scrolled}%`;
+}
+window.addEventListener("scroll", updateProgressBar);
+window.addEventListener("load", updateProgressBar);
